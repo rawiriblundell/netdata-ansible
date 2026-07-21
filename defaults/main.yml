@@ -1,13 +1,46 @@
 ---
-# Define the Netdata release channel
-# Supported values: stable, nightly (alias for edge), edge
-netdata_release_channel: "stable"
+# Netdata cloud
+# https://learn.netdata.cloud/docs/installing/install-with-a-cicd-provisioning-system/ansible#edit-the-varsmainyml-file
+netdata_cloud_enable: false
+netdata_cloud_claim_url: https://app.netdata.cloud
+netdata_cloud_force_claim: false
 
-# Define if we manage the Netdata configuration
-netdata_manage_config: false
+# Ideally these are vaulted
+netdata_cloud_claim_token:
+netdata_cloud_claim_room_id:
 
-# Define if we install chart support
-netdata_manage_charts: false
+# Netdata agent
+# Channel stable|edge
+netdata_agent_channel: stable
+
+# Netdata Agent state present|absent
+netdata_agent_state: present
+
+# netdata.conf template location
+netdata_agent_conf_template: netdata.conf.j2
+
+## Netdata agent web dashboard
+# https://learn.netdata.cloud/docs/configuring/securing-netdata-agents/
+netdata_agent_web_enabled: true
+netdata_agent_web_port: 19999
+netdata_agent_web_bind_to:
+netdata_agent_web_allow_from:
+
+## Netdata agent will send emails to root@localhost by default
+# It is recommended to disable email notifications unless local email configured
+# https://learn.netdata.cloud/docs/alerting/notifications/
+netdata_disable_email_notifications: true
+
+# Distro check bypass
+netdata_distro_check_bypass: false
+
+# Set the EL prefix, used for repo baseurls e.g.
+# https://repository.netdata.cloud/repos/stable/el/9/$basearch
+#                                               ^^----- This bit right here
+netdata_el_repo_distro: el
+
+# Auto-updates are disabled by default - Ansible manages the update lifecycle
+netdata_auto_update: false
 
 # OS-specific config directory defaults
 _netdata_config_dir_map:
