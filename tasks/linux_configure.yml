@@ -1,16 +1,39 @@
-- name: Apply the netdata.conf.j2 template
+---
+- name: "Deploy netdata.conf"
   ansible.builtin.template:
-    src: "{{ netdata_custom_config_path }}"
+    src: "{{ netdata_agent_conf_template }}"
     dest: "{{ netdata_config_dir }}/netdata.conf"
     owner: "{{ netdata_config_owner }}"
     group: "{{ netdata_config_group }}"
     mode: "{{ netdata_config_mode }}"
-  when:
-    - netdata_manage_config
-    - netdata_custom_config_path != ""
-  notify: Restart Netdata
+  notify: "Restart Netdata"
 
-- name: Configure Go Collector Plugins
+- name: "Manage netdata auto-updater"
+  ansible.builtin.file:
+    path: /etc/cron.daily/netdata-updater
+    src: "{{ '/usr/libexec/netdata/netdata-updater.sh' if netdata_auto_update | bool else omit }}"
+    state: "{{ 'link' if netdata_auto_update | bool else 'absent' }}"
+  notify: "Restart Netdata"
+
+- name: "Deploy claim config"
+  ansible.builtin.template:
+    src: claim.conf.j2
+    dest: "{{ netdata_config_dir }}/claim.conf"
+    owner: "{{ netdata_config_owner }}"
+    group: "{{ netdata_config_group }}"
+    mode: '0640'
+  when: netdata_cloud_enable | bool
+  notify: "Restart Netdata"
+
+- name: "Ensure go.d config directory exists"
+  ansible.builtin.file:
+    path: "{{ netdata_config_dir }}/go.d"
+    state: directory
+    owner: "{{ netdata_config_owner }}"
+    group: "{{ netdata_config_group }}"
+    mode: "{{ netdata_config_dir_mode }}"
+
+- name: "Deploy generic go.d plugin configs"
   ansible.builtin.template:
     src: go.d/plugin.conf.j2
     dest: "{{ netdata_config_dir }}/go.d/{{ item.name }}.conf"
@@ -25,7 +48,7 @@
     - netdata_go_collector_plugins | length > 0
   notify: Restart Netdata
 
-- name: Process all Jinja2 chart templates
+- name: "Process all Jinja2 chart templates"
   ansible.builtin.template:
     src: "{{ item }}"
     dest: >-
@@ -41,3 +64,4 @@
     - netdata_manage_charts
     - netdata_custom_charts_path != ""
   notify: Restart Netdata
+...
