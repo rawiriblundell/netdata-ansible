@@ -19,6 +19,6 @@
   loop: "{{ netdata_go_collector_plugins }}"
   loop_control:
     label: "{{ item.name }}"
-  when: netdata_go_plugins is defined
+  when: netdata_go_collector_plugins is defined
   notify: "Restart Netdata (Windows)"
 ...
