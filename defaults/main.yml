@@ -9,6 +9,8 @@ netdata_cloud_force_claim: false
 netdata_cloud_claim_token:
 netdata_cloud_claim_room_id:
 
+netdata_proxy: ""
+
 # Netdata agent
 # Channel stable|edge
 netdata_agent_channel: stable
@@ -72,8 +74,6 @@ netdata_chart_dir: "/usr/libexec/netdata/charts.d"
 
 # Define the Netdata custom chart directory
 netdata_custom_charts_path: ""
-
-netdata_proxy: ""
 
 # Define the Netdata repository URLs and associated key files
 netdata_repository_url: "http://repo.netdata.cloud/repos/"
