@@ -1,0 +1,10 @@
+---
+# Collections required by this role. Install with:
+#   ansible-galaxy collection install -r requirements.yml
+# Each is only exercised when targeting the relevant platform.
+collections:
+  - name: ansible.windows
+    version: ">=2.0.0"
+  - name: community.general
+    version: ">=8.0.0"
+...
