@@ -1,13 +1,44 @@
 ---
-- name: Restart Netdata
-  ansible.builtin.systemd:
+- name: "Start Netdata"
+  become: true
+  ansible.builtin.service:
+    name: netdata
+    enabled: true
+    state: started
+
+- name: "Restart Netdata"
+  become: true
+  ansible.builtin.service:
+    name: netdata
+    enabled: true
+    state: restarted
+
+- name: "Remove Netdata"
+  become: true
+  ansible.builtin.package:
+    name: netdata
+    state: absent
+
+- name: "Update dnf cache"
+  become: true
+  ansible.builtin.dnf:
+    update_cache: true
+  when: ansible_pkg_mgr == "dnf"
+
+- name: "Start Netdata (Windows)"
+  ansible.windows.win_service:
+    name: netdata
+    state: started
+    start_mode: auto
+
+- name: "Restart Netdata (Windows)"
+  ansible.windows.win_service:
     name: netdata
     state: restarted
-    daemon_reload: true
-    enabled: true
-  when: ansible_service_mgr == "systemd"
+    start_mode: auto
 
 - name: Reload Netdata claiming state
   ansible.builtin.command: netdatacli reload-claiming-state
   changed_when: true
   failed_when: false
+...
