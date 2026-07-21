@@ -28,6 +28,18 @@ netdata_agent_web_port: 19999
 netdata_agent_web_bind_to:
 netdata_agent_web_allow_from:
 
+# netdata account details to create during preflight
+netdata_agent_username: netdata
+
+# If you want to assign a particular UID, define it here
+# Otherwise we use what the system assigns
+# This will be used for gid as well
+netdata_agent_user_id:
+
+netdata_agent_user_comment: "Netdata Monitoring user"
+netdata_agent_user_shell: /sbin/nologin
+netdata_agent_user_homedir: /var/lib/netdata
+
 ## Netdata agent will send emails to root@localhost by default
 # It is recommended to disable email notifications unless local email configured
 # https://learn.netdata.cloud/docs/alerting/notifications/

@@ -1,0 +1,45 @@
+---
+# When installing, cloud variables must be defined if cloud is enabled
+- name: "Preflight | Assert cloud variables are defined"
+  ansible.builtin.assert:
+    that:
+      - netdata_cloud_claim_token is defined
+      - netdata_cloud_claim_room_id is defined
+    fail_msg: "netdata_cloud_claim_token and netdata_cloud_claim_room_id must be defined when netdata_cloud_enable is true"
+    quiet: true
+  when:
+    - netdata_cloud_enable | bool
+    - netdata_agent_state == "present" or reset_netdata | default(false) | bool
+
+- name: "Preflight | Check if netdata user exists"
+  ansible.builtin.getent:
+    database: passwd
+    key: "{{ netdata_agent_username }}"
+    fail_key: false
+  when: netdata_agent_state == "present" or reset_netdata | default(false) | bool
+
+- name: "Preflight | Create netdata group"
+  ansible.builtin.group:
+    name: "{{ netdata_agent_username }}"
+    gid: "{{ netdata_agent_user_id | default(omit, true) }}"
+    system: true
+    state: present
+  when:
+    - netdata_agent_state == "present" or reset_netdata | default(false) | bool
+    - getent_passwd[netdata_agent_username] is none
+
+- name: "Preflight | Create netdata user"
+  ansible.builtin.user:
+    name: "{{ netdata_agent_username }}"
+    uid: "{{ netdata_agent_user_id | default(omit, true) }}"
+    group: "{{ netdata_agent_username }}"
+    shell: "{{ netdata_agent_user_shell }}"
+    home: "{{ netdata_agent_user_homedir }}"
+    comment: "{{ netdata_agent_user_comment }}"
+    system: true
+    create_home: false
+    state: present
+  when:
+    - netdata_agent_state == "present" or reset_netdata | default(false) | bool
+    - getent_passwd[netdata_agent_username] is none
+...
