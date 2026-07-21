@@ -31,6 +31,12 @@ netdata_agent_web_allow_from:
 # https://learn.netdata.cloud/docs/alerting/notifications/
 netdata_disable_email_notifications: true
 
+# OS families this role knows how to install on
+netdata_linux_os_families:
+  - Debian
+  - RedHat
+  - Suse
+
 # Distro check bypass
 netdata_distro_check_bypass: false
 
@@ -44,8 +50,9 @@ netdata_auto_update: false
 
 # OS-specific config directory defaults
 _netdata_config_dir_map:
-  RedHat: /etc/netdata
   Debian: /etc/netdata
+  RedHat: /etc/netdata
+  Suse: /etc/netdata
   Windows: 'C:\Program Files\Netdata\etc\netdata'
 
 # Override this in host_vars/group_vars if your path differs
@@ -55,6 +62,7 @@ netdata_config_dir: "{{ _netdata_config_dir_map[ansible_os_family] }}"
 netdata_config_owner: root
 netdata_config_group: netdata
 netdata_config_mode: '0644'
+netdata_config_dir_mode: '0755'
 
 # Define the Netdata custom config directory
 netdata_custom_config_path: ""
@@ -65,12 +73,7 @@ netdata_chart_dir: "/usr/libexec/netdata/charts.d"
 # Define the Netdata custom chart directory
 netdata_custom_charts_path: ""
 
-# Allow for injecting a claim token if using Netdata Cloud
 netdata_proxy: ""
-netdata_claim: false
-netdata_claim_url: "https://app.netdata.cloud"
-netdata_claim_token: ""
-netdata_claim_rooms: ""
 
 # Define the Netdata repository URLs and associated key files
 netdata_repository_url: "http://repo.netdata.cloud/repos/"
