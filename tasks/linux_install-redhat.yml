@@ -1,0 +1,39 @@
+---
+- name: "Ensure netdata repo keys are present"
+  ansible.builtin.rpm_key:
+    state: present
+    key: "{{ item }}"
+  loop:
+    - https://repository.netdata.cloud/netdatabot.gpg.key
+    - https://repository.netdata.cloud/netdatabot.old.gpg.key
+  notify:
+    - "Update dnf cache"
+
+- name: "Ensure netdata repository is configured: {{ netdata_agent_channel }}"
+  ansible.builtin.yum_repository:
+    baseurl: https://repository.netdata.cloud/repos/{{ netdata_agent_channel }}/{{ netdata_el_repo_distro }}/{{ ansible_distribution_major_version }}/{{ ansible_architecture }}/
+    description: Netdata {{ netdata_agent_channel }}
+    state: present
+    enabled: true
+    file: netdata-{{ netdata_agent_channel }}
+    gpgcheck: true
+    gpgkey:
+      - https://repository.netdata.cloud/netdatabot.gpg.key
+      - https://repository.netdata.cloud/netdatabot.old.gpg.key
+    name: netdata-{{ netdata_agent_channel }}
+    priority: 50
+    repo_gpgcheck: true
+    sslcacert: /etc/pki/tls/certs/ca-bundle.crt
+    sslverify: true
+  notify:
+    - "Update dnf cache"
+
+- name: "Ensure netdata is installed"
+  ansible.builtin.dnf:
+    name:
+      - util-linux
+      - openssl
+      - netdata
+    state: present
+    update_cache: true
+...
