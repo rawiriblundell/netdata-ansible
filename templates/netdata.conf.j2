@@ -1,0 +1,29 @@
+# Netdata configuration - managed by Ansible, do not edit manually
+
+[global]
+  hostname = {{ inventory_hostname }}
+
+[db]
+[ml]
+[health]
+
+[web]
+  mode = {{ 'static-threaded' if netdata_agent_web_enabled | bool else 'none' }}
+{% if netdata_agent_web_enabled | bool %}
+  default port = {{ netdata_agent_web_port }}
+{% if netdata_agent_web_bind_to %}
+  bind to = {{ netdata_agent_web_bind_to }}
+{% endif %}
+{% if netdata_agent_web_allow_from %}
+  allow connections from = {{ netdata_agent_web_allow_from }}
+{% endif %}
+{% endif %}
+
+[plugins]
+
+[stream]
+[API_KEY]
+
+[host labels]
+  env = {{ netdata_host_env | default(omit) }}
+  location = {{ netdata_host_location | default(omit) }}
