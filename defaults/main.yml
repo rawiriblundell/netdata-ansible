@@ -9,8 +9,14 @@ netdata_manage_config: false
 # Define if we install chart support
 netdata_manage_charts: false
 
-# Define Netdata config file path
-netdata_config_dir: "/etc/netdata"
+# OS-specific config directory defaults
+_netdata_config_dir_map:
+  RedHat: /etc/netdata
+  Debian: /etc/netdata
+  Windows: 'C:\Program Files\Netdata\etc\netdata'
+
+# Override this in host_vars/group_vars if your path differs
+netdata_config_dir: "{{ _netdata_config_dir_map[ansible_os_family] }}"
 
 # Define our default file ownership for config files (Linux only)
 netdata_config_owner: root
@@ -38,6 +44,10 @@ netdata_repository_url: "http://repo.netdata.cloud/repos/"
 netdata_repoconfig_url: "http://repo.netdata.cloud/repoconfig/"
 netdata_repository_key_url: "https://repo.netdata.cloud/netdatabot.gpg.key"
 
+# Windows installation
+netdata_win_msi_url: "https://github.com/netdata/netdata/releases/latest/download/netdata-x64.msi"
+netdata_win_tmp_path: 'C:\Windows\Temp'
+
 # Define config for enabled Go integrations
 netdata_go_collector_plugins: []
   # - name: prometheus
@@ -45,3 +55,4 @@ netdata_go_collector_plugins: []
   #     job:
   #       - name: local
   #         url: http://127.0.0.1:9090/metrics
+...
