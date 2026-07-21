@@ -1,0 +1,50 @@
+---
+- ansible.builtin.include_tasks: linux_preflight.yml
+  tags:
+    - netdata
+    - monitoring
+
+- ansible.builtin.include_tasks: linux_uninstall.yml
+  when: netdata_agent_state == "absent" or reset_netdata | default(false) | bool
+  tags:
+    - netdata
+    - monitoring
+
+- name: Install the Netdata Linux agent on Debian/Ubuntu family distros
+  ansible.builtin.include_tasks: linux_install-debian.yml
+  when:
+    - netdata_agent_state == "present" or reset_netdata | default(false) | bool
+    - ansible_os_family == 'Debian'
+  tags:
+    - netdata
+    - monitoring
+    - packages
+
+- name: Install the Netdata Linux agent on RedHat family distros
+  ansible.builtin.include_tasks: linux_install-redhat.yml
+  when:
+    - netdata_agent_state == "present" or reset_netdata | default(false) | bool
+    - ansible_os_family == 'RedHat'
+  tags:
+    - netdata
+    - monitoring
+    - packages
+
+- name: Install the Netdata Linux agent on OpenSUSE
+  ansible.builtin.include_tasks: linux_install-opensuse.yml
+  when:
+    - netdata_agent_state == "present" or reset_netdata | default(false) | bool
+    - ansible_os_family == 'Suse'
+  tags:
+    - netdata
+    - monitoring
+    - packages
+
+- ansible.builtin.include_tasks: linux_configure.yml
+  when: netdata_agent_state == "present" or reset_netdata | default(false) | bool
+  tags:
+    - netdata
+    - monitoring
+    - config
+...
+

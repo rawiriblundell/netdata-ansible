@@ -1,0 +1,12 @@
+---
+- ansible.builtin.include_tasks: windows_preflight.yml
+
+- ansible.builtin.include_tasks: windows_uninstall.yml
+  when: netdata_agent_state == "absent" or reset_netdata | default(false) | bool
+
+- ansible.builtin.include_tasks: windows_install.yml
+  when: netdata_agent_state == "present" or reset_netdata | default(false) | bool
+
+- ansible.builtin.include_tasks: windows_configure.yml
+  when: netdata_agent_state == "present" or reset_netdata | default(false) | bool
+...
