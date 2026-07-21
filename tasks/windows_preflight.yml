@@ -1,0 +1,12 @@
+---
+- name: "Preflight | Assert cloud variables are defined"
+  ansible.builtin.assert:
+    that:
+      - netdata_cloud_claim_token is defined
+      - netdata_cloud_claim_room_id is defined
+    fail_msg: "netdata_cloud_claim_token and netdata_cloud_claim_room_id must be defined when netdata_cloud_enable is true"
+    quiet: true
+  when:
+    - netdata_cloud_enable | bool
+    - netdata_agent_state == "present" or reset_netdata | default(false) | bool
+...

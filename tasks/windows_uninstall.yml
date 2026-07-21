@@ -1,0 +1,20 @@
+---
+- name: "Check if netdata service exists"
+  ansible.windows.win_service_info:
+    name: netdata
+  register: _netdata_win_svc_info
+  failed_when: false
+
+- name: "Download netdata MSI for uninstall"
+  ansible.windows.win_get_url:
+    url: "{{ netdata_win_msi_url }}"
+    dest: '{{ netdata_win_tmp_path }}\netdata-x64.msi'
+  when: _netdata_win_svc_info.exists | default(false)
+
+- name: "Ensure netdata is uninstalled"
+  ansible.windows.win_package:
+    path: '{{ netdata_win_tmp_path }}\netdata-x64.msi'
+    state: absent
+    arguments: "/qn"
+  when: _netdata_win_svc_info.exists | default(false)
+...
