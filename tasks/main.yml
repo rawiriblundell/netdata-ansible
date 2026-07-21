@@ -1,4 +1,10 @@
 ---
+- name: Assert the platform is supported
+  ansible.builtin.assert:
+    that: ansible_os_family in (netdata_linux_os_families + ['Windows'])
+    fail_msg: "netdata: unsupported os_family '{{ ansible_os_family }}'"
+    quiet: true
+
 - ansible.builtin.include_tasks: linux_main.yml
   when: ansible_os_family in netdata_linux_os_families
   tags:
