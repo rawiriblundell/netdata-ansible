@@ -1,11 +1,33 @@
 ---
+# Set the EL prefix, used for repo baseurls e.g.
+# https://repository.netdata.cloud/repos/stable/el/9/$basearch
+#                                               ^^----- This bit right here
+- name: "Set netdata_el_repo_distro (Enterprise Linux)"
+  ansible.builtin.set_fact:
+    netdata_el_repo_distro: el
+
+- name: "Set netdata_el_repo_distro (Oracle Linux)"
+  ansible.builtin.set_fact:
+    netdata_el_repo_distro: ol
+  when: ansible_facts['distribution'] == "OracleLinux"
+
+- name: "Set netdata_el_repo_distro (Fedora)"
+  ansible.builtin.set_fact:
+    netdata_el_repo_distro: fedora
+  when: ansible_facts['distribution'] == "Fedora"
+
+- name: "Set netdata_el_repo_distro (Amazon Linux)"
+  ansible.builtin.set_fact:
+    netdata_el_repo_distro: amazonlinux
+  when: ansible_facts['distribution'] == "Amazon"
+
 - name: "Ensure netdata repo keys are present"
   ansible.builtin.rpm_key:
     state: present
     key: "{{ item }}"
   loop:
-    - https://repository.netdata.cloud/netdatabot.gpg.key
-    - https://repository.netdata.cloud/netdatabot.old.gpg.key
+    - "{{ netdata_repository_key_url }}"
+    - "{{ netdata_repository_old_key_url }}"
   notify:
     - "Update dnf cache"
 
@@ -18,8 +40,8 @@
     file: netdata-{{ netdata_agent_channel }}
     gpgcheck: true
     gpgkey:
-      - https://repository.netdata.cloud/netdatabot.gpg.key
-      - https://repository.netdata.cloud/netdatabot.old.gpg.key
+      - "{{ netdata_repository_key_url }}"
+      - "{{ netdata_repository_old_key_url }}"
     name: netdata-{{ netdata_agent_channel }}
     priority: 50
     repo_gpgcheck: true
