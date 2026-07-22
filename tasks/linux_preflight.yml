@@ -11,6 +11,12 @@
     - netdata_cloud_enable | bool
     - netdata_agent_state == "present" or reset_netdata | default(false) | bool
 
+- name: "Preflight | Assert a valid release channel"
+  ansible.builtin.assert:
+    that: netdata_agent_channel in ['stable', 'edge']
+    fail_msg: "netdata_agent_channel must be 'stable' or 'edge', got '{{ netdata_agent_channel }}'"
+    quiet: true
+
 - name: "Preflight | Check if netdata user exists"
   ansible.builtin.getent:
     database: passwd
