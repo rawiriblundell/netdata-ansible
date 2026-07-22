@@ -3,16 +3,15 @@
 # https://learn.netdata.cloud/docs/installing/install-with-a-cicd-provisioning-system/ansible#edit-the-varsmainyml-file
 netdata_cloud_enable: false
 netdata_cloud_claim_url: https://app.netdata.cloud
-netdata_cloud_force_claim: false
 
 # Ideally these are vaulted
-netdata_cloud_claim_token:
-netdata_cloud_claim_room_id:
+#netdata_cloud_claim_token:
+#netdata_cloud_claim_room_id:
 
 netdata_proxy: ""
 
-# Netdata agent
-# Channel stable|edge
+# Netdata agent repository
+# Supported values: stable, edge
 netdata_agent_channel: stable
 
 # Netdata Agent state present|absent
@@ -40,11 +39,6 @@ netdata_agent_user_comment: "Netdata Monitoring user"
 netdata_agent_user_shell: /sbin/nologin
 netdata_agent_user_homedir: /var/lib/netdata
 
-## Netdata agent will send emails to root@localhost by default
-# It is recommended to disable email notifications unless local email configured
-# https://learn.netdata.cloud/docs/alerting/notifications/
-netdata_disable_email_notifications: true
-
 # OS families this role knows how to install on
 netdata_linux_os_families:
   - Debian
@@ -53,11 +47,6 @@ netdata_linux_os_families:
 
 # Distro check bypass
 netdata_distro_check_bypass: false
-
-# Set the EL prefix, used for repo baseurls e.g.
-# https://repository.netdata.cloud/repos/stable/el/9/$basearch
-#                                               ^^----- This bit right here
-netdata_el_repo_distro: el
 
 # Auto-updates are disabled by default - Ansible manages the update lifecycle
 netdata_auto_update: false
@@ -91,6 +80,7 @@ netdata_custom_charts_path: ""
 netdata_repository_url: "http://repo.netdata.cloud/repos/"
 netdata_repoconfig_url: "http://repo.netdata.cloud/repoconfig/"
 netdata_repository_key_url: "https://repo.netdata.cloud/netdatabot.gpg.key"
+netdata_repository_old_key_url: "https://repo.netdata.cloud/netdatabot.old.gpg.key"
 
 # Windows installation
 netdata_win_msi_url: "https://github.com/netdata/netdata/releases/latest/download/netdata-x64.msi"
