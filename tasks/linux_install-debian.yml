@@ -31,9 +31,7 @@
         filename: "netdata"
         repo: >-
           deb [signed-by=/etc/apt/keyrings/netdata.gpg]
-          {{ netdata_repository_url }}{{ netdata_release_channel_normalized }}/{{
-          ansible_facts.distribution | lower }}/
-          {{ ansible_distribution_release | lower }}/
+          {{ netdata_repository_url }}{{ netdata_agent_channel }}/{{ ansible_facts.distribution | lower }}/{{ ansible_distribution_release | lower }}/
         state: present
 
     - name: Install package
