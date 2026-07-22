@@ -13,17 +13,15 @@
     enabled: true
     state: restarted
 
-- name: "Remove Netdata"
+- name: "Update apt cache"
   become: true
-  ansible.builtin.package:
-    name: netdata
-    state: absent
+  ansible.builtin.apt:
+    update_cache: true
 
 - name: "Update dnf cache"
   become: true
   ansible.builtin.dnf:
     update_cache: true
-  when: ansible_pkg_mgr == "dnf"
 
 - name: "Start Netdata (Windows)"
   ansible.windows.win_service:
